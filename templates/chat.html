@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-3">
+  <h2>Chatbot de Neji 🤖</h2>
+  <p>Pose tes questions ci-dessous et je te répondrai !</p>
+</div>
+
+<div id="chatbox" class="border rounded p-3 mb-3" style="height: 400px; overflow-y: auto; background: #f9f9f9;"></div>
+
+<form id="chat-form" class="d-flex">
+  <input type="text" id="message" class="form-control me-2" placeholder="Tape ton message...">
+  <button class="btn btn-primary">Envoyer</button>
+</form>
+
+<script>
+const chatForm = document.getElementById('chat-form');
+const chatBox = document.getElementById('chatbox');
+
+chatForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('message').value;
+  if(msg.trim() === "") return;
+
+  chatBox.innerHTML += `<div class='text-end text-success'><b>Toi:</b> ${msg}</div>`;
+
+  const res = await fetch('/ask', {
+    method: 'POST',
+    body: new URLSearchParams({ message: msg }),
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+  });
+
+  const data = await res.json();
+  chatBox.innerHTML += `<div class='text-primary'><b>Bot:</b> ${data.response}</div>`;
+  document.getElementById('message').value = '';
+  chatBox.scrollTop = chatBox.scrollHeight;
+});
+</script>
+{% endblock %}

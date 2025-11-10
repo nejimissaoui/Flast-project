@@ -1,0 +1,16 @@
+body {
+  background-color: #f4f6f9;
+}
+
+h1, h2, h3 {
+  color: #0d6efd;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+footer {
+  font-size: 0.9rem;
+  color: #555;
+}
